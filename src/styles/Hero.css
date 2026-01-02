@@ -1,0 +1,126 @@
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+  text-align: center;
+
+  /* FULL-WIDTH BACKGROUND */
+  background:
+    radial-gradient(
+      700px at center,
+      rgba(0, 120, 255, 0.22),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #050505 0%, #0b0b0b 100%);
+}
+
+/* GRID OVERLAY */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* VIGNETTE BLEND INTO NEXT SECTION */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 60%,
+    rgba(0,0,0,0.9) 100%
+  );
+  pointer-events: none;
+}
+
+/* CONTENT */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  padding: 0 20px;
+}
+
+/* TITLE */
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, #00f7ff, #00c4cc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* SUBTITLE */
+.hero p {
+  margin-top: 18px;
+  font-size: 1.15rem;
+  opacity: 0.75;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* CTA BUTTON */
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 40px;
+  padding: 16px 36px;
+  border-radius: 16px;
+
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+
+  box-shadow: 0 14px 40px rgba(0, 120, 255, 0.45);
+  transition: all 0.35s ease;
+}
+
+/* ARROW */
+.hero-btn .arrow {
+  display: inline-block;
+  transform: translateX(-6px);
+  opacity: 0;
+  transition: 0.35s ease;
+}
+
+/* HOVER EFFECT (LIKE YOUR IMAGE) */
+.hero-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 70px rgba(0, 120, 255, 0.65);
+}
+
+.hero-btn:hover .arrow {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.6rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+}

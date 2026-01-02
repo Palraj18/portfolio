@@ -1,0 +1,72 @@
+/* SECTION WRAPPER */
+.services-section {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* TWO COLUMN GRID */
+.services {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* LEFT */
+.services-tag {
+  color: #00f7ff;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.services-left h2 {
+  font-size: 3rem;
+  margin: 12px 0 20px;
+}
+
+.services-left p {
+  max-width: 420px;
+  opacity: 0.8;
+  line-height: 1.6;
+}
+
+/* RIGHT */
+.services-right {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.service-card {
+  padding: 28px;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.02)
+  );
+  backdrop-filter: blur(12px);
+  transition: 0.3s ease;
+}
+
+.service-card h3 {
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  opacity: 0.75;
+  line-height: 1.5;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .services {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .services-left h2 {
+    font-size: 2.4rem;
+  }
+}

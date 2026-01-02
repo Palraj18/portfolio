@@ -1,0 +1,96 @@
+.connect {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;          /* 🔥 THIS IS THE KEY */
+  gap: 60px;
+  text-align: center;
+  max-width: 1200px;            /* keeps it elegant */
+  margin: 0 auto;               /* centers container */
+}
+
+
+/* HEADER */
+.connect-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.connect-header .title {
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+  color: #b0b0b0;
+}
+
+.connect-header .line {
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.3),
+    transparent
+  );
+}
+
+/* ACTION BUTTONS */
+.connect-actions {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.connect-btn {
+  padding: 16px 28px;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.08),
+    rgba(255,255,255,0.02)
+  );
+  backdrop-filter: blur(14px);
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.35s ease;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.connect-btn:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,247,255,0.35);
+  color: #00f7ff;
+}
+
+/* FOOTER TEXT */
+.connect-footer {
+  font-size: 0.85rem;
+  opacity: 0.6;
+  line-height: 1.6;
+}
+
+.connect-footer span {
+  display: block;
+  margin-top: 8px;
+  opacity: 0.6;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .connect-actions {
+    gap: 16px;
+  }
+
+  .connect-btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .connect-header .line {
+    width: 60px;
+  }
+}

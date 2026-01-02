@@ -1,0 +1,77 @@
+.bg-lines {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+
+  --line-offset: 0px;
+  --scroll-shift: 0px;
+
+  background:
+    radial-gradient(
+      900px at center,
+      rgba(0, 140, 255, 0.18),
+      transparent 65%
+    ),
+    linear-gradient(180deg, #050505, #0b0b0b);
+}
+
+/* BASE LAYER */
+.lines-layer {
+  position: absolute;
+  inset: -20%;
+  display: flex;
+  justify-content: center;
+  gap: clamp(40px, 6vw, 90px);
+
+  transform:
+    translateX(calc(var(--line-offset) * -1))
+    translateX(calc(var(--scroll-shift) * -1));
+
+  transition: transform 0.05s linear;
+}
+
+/* FOREGROUND */
+.layer-1 span {
+  width: 2px;
+  height: 140vh;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 200, 255, 0.5),
+    transparent
+  );
+  opacity: 0.5;
+}
+
+/* BACKGROUND DEPTH */
+.layer-2 {
+  opacity: 0.25;
+  filter: blur(1px);
+}
+
+.layer-2 span {
+  width: 1px;
+  height: 160vh;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 140, 255, 0.4),
+    transparent
+  );
+}
+
+/* MOBILE OPTIMIZATION */
+@media (max-width: 768px) {
+  .lines-layer {
+    gap: 48px;
+  }
+
+  .layer-1 span {
+    width: 1px;
+  }
+
+  .layer-2 {
+    display: none;
+  }
+}

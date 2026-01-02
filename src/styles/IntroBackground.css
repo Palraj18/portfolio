@@ -1,0 +1,60 @@
+.intro-bg {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    800px at center,
+    rgba(0, 140, 255, 0.35),
+    #050505 70%
+  );
+  z-index: 9999;
+  overflow: hidden;
+  animation: fadeOut 0.8s ease forwards;
+  animation-delay: 2.2s;
+}
+
+.intro-lines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  gap: 70px;
+}
+
+.intro-lines span {
+  width: 2px;
+  height: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 200, 255, 0.8),
+    transparent
+  );
+  animation: growLine 1.8s ease forwards;
+}
+
+.intro-lines span:nth-child(odd) {
+  animation-delay: 0.2s;
+}
+.intro-lines span:nth-child(even) {
+  animation-delay: 0.4s;
+}
+
+/* LINE GROW ANIMATION */
+@keyframes growLine {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: 120vh;
+    opacity: 1;
+  }
+}
+
+/* FADE INTRO OUT */
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

@@ -1,0 +1,56 @@
+.bg-2026 {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  animation: fadeOut 1.2s ease forwards;
+  animation-delay: 3s; /* must match Hero timeout */
+
+  pointer-events: none;
+}
+
+.year {
+  font-size: clamp(5rem, 12vw, 10rem);
+  font-weight: 800;
+  color: rgba(0, 180, 255, 0.35);
+  letter-spacing: 12px;
+  text-shadow: 0 0 80px rgba(0, 150, 255, 0.6);
+}
+
+/* FIREWORK SPARKS */
+.fireworks::before,
+.fireworks::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00c6ff;
+  animation: spark 1.5s infinite ease-out;
+}
+
+.fireworks::after {
+  animation-delay: 0.6s;
+}
+
+/* ANIMATIONS */
+@keyframes spark {
+  0% {
+    transform: scale(0) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.8) translateY(-80px);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}

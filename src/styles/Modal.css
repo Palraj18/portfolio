@@ -1,0 +1,42 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.modal {
+  background: #111;
+  padding: 36px;
+  border-radius: 20px;
+  max-width: 520px;
+  width: 90%;
+  position: relative;
+}
+
+.modal h2 {
+  margin-bottom: 12px;
+}
+
+.modal p {
+  opacity: 0.85;
+  margin-bottom: 16px;
+}
+
+.modal span {
+  color: #00f7ff;
+}
+
+.close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}

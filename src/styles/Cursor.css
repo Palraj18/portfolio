@@ -1,0 +1,10 @@
+.cursor {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #00f7ff;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 3000;
+}
